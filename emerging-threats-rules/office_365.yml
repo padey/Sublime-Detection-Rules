@@ -9,7 +9,7 @@ severity: "high"
 type: "rule"
 source: |
     type.inbound
-    and any(file.explode(beta.message_screenshot()),
+    and any(file.explode(file.message_screenshot()),
             strings.ilike(.scan.ocr.raw,
                           "*Microsoft Office 365*",
                           "*Microsoft 365*",
@@ -63,7 +63,7 @@ source: |
       any(headers.reply_to, .email.domain.root_domain in $org_domains)
       or headers.return_path.domain.root_domain in $org_domains
     )
-    and not any(beta.ml_topic(body.current_thread.text).topics,
+    and not any(ml.nlu_classifier(body.current_thread.text).topics,
                 .name in (
                   "Advertising and Promotions",
                   "Newsletters and Digests",

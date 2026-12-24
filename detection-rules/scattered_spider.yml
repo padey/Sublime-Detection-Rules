@@ -23,21 +23,16 @@ source: |
     and length(attachments) == 0
     // less than 2 links 
     and length(body.links) < 2
-    // known attack pattern regex
-    // example: sso-victom.com
-    // example: okta-victom.com
+    // known attack pattern regex, matched against the registered domain (not the full URL)
+    // example: sso-victim.com / victim-sso.com
+    // example: okta-victim.com / victim-okta.com
+    // the hyphen is required, otherwise e.g. "academy.com" matches "my"
     and any(body.links,
-            regex.icontains(.href_url.url,
-                            '^([^.]{1,}(-|)ss(o|p)|ss(o|p)(-|)[^.]{1,})\.(com|co|net|us|help)$'
-            )
-            or regex.icontains(.href_url.url,
-                               '^([^.]{1,}(-|)okta|okta(-|)[^.]{1,})\.(com|co|net|us|help)$'
-            )
-            or regex.icontains(.href_url.url,
-                               '^([^.]{1,}(-|)h(e|1)lp(|desk|now)|h(e|1)lp(|desk|now)(-|)[^.]{1,})\.(com|co|net|us|help)$'
-            )
-            or regex.icontains(.href_url.url,
-                               '^([^.]{1,}(-|)my|my(-|)[^.]{1,})\.(com|co|net|us|help)$'
+            regex.icontains(.href_url.domain.root_domain,
+                            '^([a-z0-9-]+-ss[op]|ss[op]-[a-z0-9-]+)\.(com|co|net|us|help)$',
+                            '^([a-z0-9-]+-okta|okta-[a-z0-9-]+)\.(com|co|net|us|help)$',
+                            '^([a-z0-9-]+-h[e1]lp(desk|now)?|h[e1]lp(desk|now)?-[a-z0-9-]+)\.(com|co|net|us|help)$',
+                            '^([a-z0-9-]+-my|my-[a-z0-9-]+)\.(com|co|net|us|help)$'
             )
     )
 attack_types:
