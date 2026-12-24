@@ -51,3 +51,4 @@ source: |
         or strings.ilike(body.plain.raw, ("*hilfe*"))
       )
     )
+id: "f3643e85-af10-5899-a256-53aee24cd6c6"

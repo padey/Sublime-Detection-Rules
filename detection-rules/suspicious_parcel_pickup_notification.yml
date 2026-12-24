@@ -35,3 +35,4 @@ source: |
             strings.ilike(coalesce(body.html.display_text, body.plain.raw), "*Aufmerksamkeit*"),            
             strings.ilike(coalesce(body.html.display_text, body.plain.raw), "*wartet*")
           )
+id: "d850381b-49b3-5ee0-a66e-406d387874b7"

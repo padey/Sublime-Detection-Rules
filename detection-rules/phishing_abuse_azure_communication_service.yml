@@ -13,5 +13,4 @@ source: |
         .href_url.domain.domain == "action.azurecomm.net" and
         strings.icontains(.href_url.query_params, "&url=")
     )
-
-
+id: "5d67bd86-26aa-5969-9ac2-73b74dc614c7"

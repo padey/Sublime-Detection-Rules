@@ -1,4 +1,4 @@
-name: "Brand impersonation: DocuSign"
+name: "Brand impersonation: DocuSign (edited, without sender profile)"
 description: |
   Attack impersonating a DocuSign request for signature.
 references:
@@ -78,4 +78,4 @@ detection_methods:
   - "Header analysis"
   - "Sender analysis"
   - "URL analysis"
-id: "4d29235c-08b9-5f9b-950e-60b05c4691fb"
+id: "bcb43817-698c-5f92-a42c-982bf8a03300"

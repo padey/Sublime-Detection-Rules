@@ -18,3 +18,4 @@ source: |
             or strings.ends_with(.href_url.path, ".jpeg"))
     )
     and any(ml.nlu_classifier(body.current_thread.text).entities, .name == "org")
+id: "0d821e21-f3e4-5114-84c0-27db2f952e69"

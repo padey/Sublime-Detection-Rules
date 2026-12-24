@@ -23,3 +23,4 @@ attack_types:
 detection_methods:
   - "Header analysis"
   - "Sender analysis"
+id: "715360f2-3320-5fc2-893d-f98daad3b9b6"

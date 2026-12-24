@@ -27,3 +27,4 @@ source: |
       strings.contains(sender.display_name, "UTF-8")
       or strings.contains(subject.subject, "UTF-8")
     )
+id: "f3c3790d-7523-5d1a-a493-abdf464a7626"
