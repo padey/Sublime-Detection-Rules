@@ -17,7 +17,7 @@ source: |
   )
   and not profile.by_sender().solicited
   and (
-    any(file.explode(beta.message_screenshot()), .scan.qr.type == "url")
+    any(file.explode(file.message_screenshot()), .scan.qr.type == "url")
     or any(attachments,
            (.file_type in $file_types_images or .file_type == "pdf")
            and any(file.explode(.),

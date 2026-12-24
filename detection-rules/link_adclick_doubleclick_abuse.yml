@@ -9,17 +9,24 @@ references:
   - https://twitter.com/spamhaus/status/1722667197892317314
 source: |
     type.inbound
-        and any(body.links,
-           .href_url.domain.domain == "adclick.g.doubleclick.net"
-            and regex.icontains(.href_url.url, '/adurl=(https?)/g')
-            or regex.icontains(.href_url.url, '\&\&adurl')
-      ) or any(attachments,
-      any(file.explode(.),
-        any(.scan.url.urls,
-           .domain.domain == "adclick.g.doubleclick.net"
-            and regex.icontains(.query_params, '/adurl=(https?)/g')
-            or regex.icontains(.query_params, '\&\&adurl')
+    and (
+      any(body.links,
+          (
+            .href_url.domain.domain == "adclick.g.doubleclick.net"
+            and regex.icontains(.href_url.url, 'adurl=https?')
+          )
+          or strings.icontains(.href_url.url, '&&adurl')
       )
+      or any(attachments,
+             any(file.explode(.),
+                 any(.scan.url.urls,
+                     (
+                       .domain.domain == "adclick.g.doubleclick.net"
+                       and regex.icontains(.query_params, 'adurl=https?')
+                     )
+                     or strings.icontains(.query_params, '&&adurl')
+                 )
+             )
       )
     )
 tags:

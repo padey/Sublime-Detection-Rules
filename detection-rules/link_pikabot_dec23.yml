@@ -11,9 +11,12 @@ references:
   - https://twitter.com/Cryptolaemus1/status/1735666082243875143
 source: |
     type.inbound
-        and regex.icontains(body.current_thread.text, '[A-Za-z0-9]\/\?[0-9]')
-        or any(body.links, 
-        regex.icontains(.display_url.url, '[A-Za-z0-9]\/\?[0-9]'))
+    and (
+      regex.icontains(body.current_thread.text, '[A-Za-z0-9]\/\?[0-9]')
+      or any(body.links,
+             regex.icontains(.display_url.url, '[A-Za-z0-9]\/\?[0-9]')
+      )
+    )
 tags:
   - "Malfam: PikaBot"
 attack_types:

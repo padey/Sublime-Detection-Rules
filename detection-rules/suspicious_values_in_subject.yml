@@ -1,4 +1,4 @@
-name: "Supicious German values in subject"
+name: "Suspicious German values in subject"
 description: |
   Detects messages with suspicious / pressurising German values in the subject.
 type: "rule"

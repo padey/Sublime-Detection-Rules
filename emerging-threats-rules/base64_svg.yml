@@ -23,6 +23,28 @@ source: |
   and any(attachments,
           (.file_extension == "svg") 
           and .content_type == "application/octet-stream"
+          // script or obfuscated code inside the SVG
+          and strings.ilike(file.parse_text(.,
+                                            encodings=[
+                                              "ascii",
+                                              "utf8",
+                                              "utf16-le"
+                                            ]
+                            ).text,
+                            "*<script*",
+                            "*onload*",
+                            "*onerror*",
+                            "*atob*",
+                            "*eval(*",
+                            "*fromCharCode*",
+                            "*decodeURIComponent*",
+                            "*window.location*",
+                            "*location.assign*",
+                            "*location.replace*",
+                            "*<iframe*",
+                            "*<foreignObject*",
+                            "*data:text/html*"
+          )
   )
 tags:
 - Attachments

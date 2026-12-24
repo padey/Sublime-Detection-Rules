@@ -10,12 +10,13 @@ references:
 source: |
     type.inbound
     and (
+      // \x{0435} = Cyrillic "e", lookalike character
       // keyword domain and .... verlängerung, expired, abgelaufen, etc pp
       // Body contains specific words which are used in frauds
       2 of (
         regex.icontains(body.current_thread.text, "(domain|domainname|domäne)"),
         regex.icontains(body.current_thread.text,
-                        "(abgelaufen|gesperrt|vеrlängеrung|gelöscht|erneuert|expired|blocked|deleted|renew|renewal)"
+                        '(abgelaufen|gesperrt|v(?:e|\x{0435})rl(?:ä|ae)ng(?:e|\x{0435})rung|gelöscht|erneuert|expired|blocked|deleted|renew|renewal)'
         ),
       )
       // domain of the reciptients is in the body current text

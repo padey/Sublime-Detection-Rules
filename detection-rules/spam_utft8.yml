@@ -23,5 +23,7 @@ source: |
       or sender.email.domain.root_domain not in $high_trust_sender_root_domains
     )
     // the sender or subject contains a UTF-8 string
-    and strings.contains(sender.display_name, "UTF-8")
-    or strings.contains(subject.subject,"UTF-8")
+    and (
+      strings.contains(sender.display_name, "UTF-8")
+      or strings.contains(subject.subject, "UTF-8")
+    )
