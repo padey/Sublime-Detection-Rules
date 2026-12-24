@@ -25,3 +25,4 @@ source: |
           or strings.icontains(body.html.raw, "Dzień dobry")
         )
       )
+id: "7763be87-5920-56a2-a625-306413da83fc"

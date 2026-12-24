@@ -17,3 +17,4 @@ source: |
 detection_methods:
   - "Attack Score"
   - "Sender Analysis"
+id: "c736d981-0c0c-5f36-9827-89c5bb66491a"

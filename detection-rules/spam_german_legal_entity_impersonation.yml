@@ -1,0 +1,164 @@
+name: 'Spam: German legal/business entity impersonation from non-German domain'
+description: |
+  Detects spam campaigns impersonating German legal or business entities (GmbH, AG) from non-German domains
+  targeting German recipients. These campaigns typically involve unsolicited commercial solicitations for
+  liquidation goods, claiming professional authority (insolvency trustees, legal administrators) to gain
+  credibility. The geographic mismatch (German entity name with non-.de domain) combined with commercial
+  solicitation indicators and PDF attachments creates a strong spam signal.
+
+  Observed campaigns include impersonation of German insolvency trustees from Argentinian domains (.com.ar)
+  selling liquidation inventory to German law firms. May generate rare false positives with legitimate
+  international insolvency firms, but these can be allowlisted if needed.
+type: rule
+severity: medium
+authors:
+- name: ADÉ
+references: []
+source: |
+  type.inbound
+
+  // CHEAP: Check for PDF attachment existence FIRST
+  and length(attachments) > 0
+  and any(attachments, .file_extension == "pdf")
+
+  // CHEAP: Sender reputation checks
+  and (
+    (
+      profile.by_sender().prevalence in ("new", "outlier")
+      and not profile.by_sender().solicited
+    )
+    or (
+      profile.by_sender().any_messages_malicious_or_spam
+      and not profile.by_sender().any_messages_benign
+    )
+  )
+
+  // SECTION 1: Geographic/identity mismatch indicators
+  and (
+    // Sender claims to be German entity (GmbH, AG, or other German business forms)
+    (
+      strings.ilike(strings.replace_confusables(sender.display_name), "*GmbH*")
+      // AG must be at word boundary and likely at end of name
+      or regex.imatch(sender.display_name, '.*\sAG\s*$')
+      or regex.imatch(sender.display_name, '.*\sAG\s[&\-].*')
+      // Check for spaced versions like "G.m.b.H"
+      or regex.icontains(sender.display_name, 'G\.?\s*m\.?\s*b\.?\s*H')
+      or strings.ilike(sender.display_name, "* mbH*")
+      // Also check domain SLD
+      or regex.imatch(sender.email.domain.sld, '.*(?:gmbh|ag)$')
+    )
+
+    // But sender domain is not German (.de TLD)
+    and sender.email.domain.tld != "de"
+
+    // Targeting German recipients
+    and (
+      any(recipients.to, .email.domain.tld == "de")
+      or any(recipients.cc, .email.domain.tld == "de")
+      or any(recipients.bcc, .email.domain.tld == "de")
+    )
+  )
+
+  // SECTION 2: Commercial solicitation indicators
+  and (
+    // Contains product/inventory terminology in subject or body
+    (
+      regex.icontains(subject.subject,
+                     "verkauf",      // sale
+                     "verwertung",   // liquidation
+                     "angebot",      // offer
+                     "insolvenz"     // insolvency
+      )
+      // Use current_thread.text with fallback to plain.raw
+      or (
+        body.current_thread.text is not null
+        and length(body.current_thread.text) > 0
+        and (
+          strings.icontains(body.current_thread.text, "Insolvenzmasse")
+          or strings.icontains(body.current_thread.text, "Konditionen")
+          or strings.icontains(body.current_thread.text, "Positionen")
+        )
+      )
+      // Fallback to plain.raw only if current_thread is empty
+      or (
+        (
+          body.current_thread.text is null
+          or length(body.current_thread.text) == 0
+        )
+        and (
+          strings.icontains(body.plain.raw, "Insolvenzmasse")
+          or strings.icontains(body.plain.raw, "Konditionen")
+          or strings.icontains(body.plain.raw, "Positionen")
+        )
+      )
+    )
+
+    // Has PDF attachment with suspicious naming pattern
+    and any(attachments,
+            .file_extension == "pdf"
+            and (
+              // Very long numeric strings (10+ digits, unlikely to be dates)
+              regex.imatch(.file_name, '.*-\d{10,}\.pdf$')
+              // OR random alphanumeric (not just dates)
+              or regex.imatch(.file_name, '.*-[a-f0-9]{12,}\.pdf$')
+              // OR German inventory terminology
+              or strings.ilike(.file_name, "*verzeichnis*", "*liste*", "*katalog*")
+            )
+    )
+  )
+
+  // SECTION 3: Professional authority impersonation (increases confidence)
+  and (
+    // Claims legal/financial authority role
+    strings.ilike(sender.display_name, "*treuhand*", "*insolvenz*", "*verwalt*")
+
+    // OR references German legal codes in body
+    or (
+      body.current_thread.text is not null
+      and length(body.current_thread.text) > 0
+      and regex.icontains(body.current_thread.text,
+                         "§\\s*\\d+\\s*InsO",    // Insolvency code
+                         "gerichtlich",          // court-appointed
+                         "insolvenzverwalter"    // insolvency administrator
+      )
+    )
+    // Fallback to plain.raw
+    or (
+      (
+        body.current_thread.text is null
+        or length(body.current_thread.text) == 0
+      )
+      and regex.icontains(body.plain.raw,
+                         "§\\s*\\d+\\s*InsO",
+                         "gerichtlich",
+                         "insolvenzverwalter"
+      )
+    )
+  )
+
+  // SECTION 4: False positive reduction
+  and not (
+    // Exclude legitimate German organizations
+    sender.email.domain.root_domain in $org_domains
+
+    // Exclude established business relationships
+    or profile.by_sender().any_messages_benign
+
+    // Exclude legitimate replies
+    or length(headers.references) > 0
+
+    // Exclude high-trust domains UNLESS they fail DMARC
+    or (
+      sender.email.domain.root_domain in $high_trust_sender_root_domains
+      and headers.auth_summary.dmarc.pass
+    )
+
+    // Exclude known false positives
+    or profile.by_sender().any_false_positives
+  )
+tags:
+- 'Impersonation: Professional'
+- Geographic mismatch
+- Commercial solicitation
+- Unsolicited
+id: "4ccc9881-ed3a-519d-87e9-e17799da2286"

@@ -17,3 +17,4 @@ source: |
                     any(.scan.strings.strings, strings.icontains(., "[oledb]"))
             )
     )
+id: "b4ddc9af-0485-54e4-851a-216d539558a7"

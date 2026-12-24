@@ -1,4 +1,4 @@
-name: "Supicious German values in subject"
+name: "Suspicious German values in subject"
 description: |
   Detects messages with suspicious / pressurising German values in the subject.
 type: "rule"
@@ -20,3 +20,4 @@ source: |
     profile.by_sender().prevalence in ("new")
     or profile.by_sender().any_messages_malicious_or_spam
   )
+id: "694ed7ad-b8b2-54e5-bc22-a9effa568f72"

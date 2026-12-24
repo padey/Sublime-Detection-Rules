@@ -14,3 +14,4 @@ source: |
     and not any(body.links,
     .href_url.domain.root_domain == "booking.com"
     )
+id: "846b475e-2f01-5aa2-bdd9-db4f34e5277a"

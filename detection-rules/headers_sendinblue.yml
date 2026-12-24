@@ -1,7 +1,7 @@
 name: "SendinBlue SMTP Relay"
 description: |
   Detects emails sent by SendinBlue SMTP relay. The SendinBlue SMTP relay is used by attackers to automatically generate highly personalised attack / malware emails. 
-reference:
+references:
   - "https://scribehow.com/shared/How_do_I_use_Sendinblues_SMTP_server__cvfzmoNDSMqigl1W2zdmzA"
 type: "rule"
 severity: "high"
@@ -23,3 +23,4 @@ attack_types:
 detection_methods:
   - "Header analysis"
   - "Sender analysis"
+id: "715360f2-3320-5fc2-893d-f98daad3b9b6"

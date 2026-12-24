@@ -25,3 +25,4 @@ source: |
         or strings.icontains(body.html.raw, 'https://teams.microsoft.com/')
         or strings.icontains(body.html.raw, 'https://visit.teams.microsoft.com/')
     )
+id: "bdd91e0a-0664-5634-98a1-7fd2fd07545f"

@@ -9,14 +9,17 @@ severity: "critical"
 type: "rule"
 source: |
     type.inbound
-    and any(body.links,
-            strings.contains(.href_url.path, '/@')
-            and .href_url.domain.domain == 'c.mail.com'
-    )
-    or any(attachments, 
-           any(file.explode(.),
-               strings.icontains(.scan.ocr.raw, 'SharePoint Storage')
-           )
+    and (
+      any(body.links,
+          strings.contains(.href_url.path, '/@')
+          and .href_url.domain.domain == 'c.mail.com'
+      )
+      or any(attachments,
+             any(file.explode(.),
+                 strings.icontains(.scan.ocr.raw, 'SharePoint Storage')
+             )
+      )
     )
 tags:
 - Phishing
+id: "b8d7527f-cedf-5af6-958f-773ad2f5dd0d"

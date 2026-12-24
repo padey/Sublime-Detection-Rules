@@ -1,4 +1,4 @@
-name: "Phishing: Imitates Microsoft/Google uses Wikiemedia logos"
+name: "Phishing: Imitates Microsoft/Google uses Wikimedia logos"
 description: |
   Imitates Microsoft/Google and inserts logos from Wikimedia into the body. Currently used for attacks. 
 type: "rule"
@@ -14,6 +14,8 @@ source: |
             .href_url.domain.root_domain == "wikimedia.org"
             and (strings.ends_with(.href_url.path, ".svg")
             or strings.ends_with(.href_url.path, ".png")
-            or strings.ends_with(.href_url.path, ".jgp"))
+            or strings.ends_with(.href_url.path, ".jpg")
+            or strings.ends_with(.href_url.path, ".jpeg"))
     )
     and any(ml.nlu_classifier(body.current_thread.text).entities, .name == "org")
+id: "0d821e21-f3e4-5114-84c0-27db2f952e69"

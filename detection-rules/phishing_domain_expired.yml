@@ -10,12 +10,13 @@ references:
 source: |
     type.inbound
     and (
+      // \x{0435} = Cyrillic "e", lookalike character
       // keyword domain and .... verlängerung, expired, abgelaufen, etc pp
       // Body contains specific words which are used in frauds
       2 of (
         regex.icontains(body.current_thread.text, "(domain|domainname|domäne)"),
         regex.icontains(body.current_thread.text,
-                        "(abgelaufen|gesperrt|vеrlängеrung|gelöscht|erneuert|expired|blocked|deleted|renew|renewal)"
+                        '(abgelaufen|gesperrt|v(?:e|\x{0435})rl(?:ä|ae)ng(?:e|\x{0435})rung|gelöscht|erneuert|expired|blocked|deleted|renew|renewal)'
         ),
       )
       // domain of the reciptients is in the body current text
@@ -46,3 +47,4 @@ source: |
       or sender.email.domain.root_domain not in $high_trust_sender_root_domains
     )
     and not strings.contains(sender.email.email, 'postmaster@')
+id: "ccada501-4b74-5605-84be-e900defc8a6e"

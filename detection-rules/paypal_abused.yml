@@ -14,7 +14,7 @@ source: |
     and sender.email.email == "service@paypal.com"
     and 
     // exclude emails to org_domains
-    not any([recipients.to], any(., .email.email in $org_domains))
+    not any([recipients.to], any(., .email.domain.domain in $org_domains))
     // common phrases / words used in theses scams
     and (
       (
@@ -27,3 +27,4 @@ source: |
       )
       and (strings.icontains(body.current_thread.text, "(888)"))
     )
+id: "9939a710-413f-53fc-bd3f-633092469d32"

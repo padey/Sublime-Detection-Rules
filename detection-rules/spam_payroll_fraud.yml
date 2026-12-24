@@ -35,4 +35,4 @@ source: |
       ),
       regex.contains(subject.subject, "(Kontoinformation aktualisieren|KONTOÄNDERUNG)")
     )
-
+id: "aa291f02-656b-516a-874c-e1ca644a95b0"

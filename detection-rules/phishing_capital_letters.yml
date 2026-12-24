@@ -20,3 +20,4 @@ source: |
     and not profile.by_sender().solicited
     // onyl capital letters (and spaces...) in subject
     and regex.contains(subject.subject,'^[A-Z\s]+$')
+id: "852b0153-8345-5801-81a8-6159a0a64480"
